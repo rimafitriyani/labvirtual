@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Portal Laboratorium Virtual Matematika — Dashboard Revisi 019 -->
+<!-- Portal Laboratorium Virtual Matematika — Dashboard Revisi 022 -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -581,20 +581,17 @@ nav .shell{width:min(1480px,calc(100% - 56px))}
 @keyframes accentFloat{0%{transform:translate3d(0,0,0) rotate(-8deg)}100%{transform:translate3d(6px,-15px,0) rotate(12deg)}}
 #home .homeFeatures{width:min(1490px,calc(100% - 64px));position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:0 auto}
 #home .featureCard{width:100%;min-width:0;min-height:106px;display:flex;align-items:center;gap:12px;text-align:left;padding:14px;border:1px solid rgba(255,255,255,.94);border-radius:23px;background:rgba(255,255,255,.75);color:#142956;box-shadow:0 10px 28px rgba(60,119,182,.065);backdrop-filter:blur(9px);transition:transform .22s ease,box-shadow .22s ease}
+#home .featureCard{cursor:default}
 #home .featureCard:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(45,107,179,.13)}
 #home .featureIcon{width:62px;height:62px;flex:0 0 62px;border-radius:20px;display:grid;place-items:center;background:#dfedff;color:#006afe}
 #home .featureIcon svg{width:31px;height:31px}
 #home .featureCopy{display:flex;flex-direction:column;gap:7px;min-width:0;flex:1}
 #home .featureCopy b{font-size:14px;line-height:1.2;letter-spacing:-.35px}
 #home .featureCopy small{font-size:11px;line-height:1.5;color:#58729a}
-#home .featureArrow{width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;background:#e6f0ff;color:#0070f5}
 #home .featureGold .featureIcon{background:#fff5ce;color:#efaa00}
-#home .featureGold .featureArrow{background:#fff8df;color:#d79a00}
 #home .featureGreen .featureIcon{background:#d8fae9;color:#03a35b}
-#home .featureGreen .featureArrow{background:#e2faed;color:#009e5a}
 #home .featurePurple .featureIcon{background:#eee7ff;color:#7856e9}
-#home .featurePurple .featureArrow{background:#f0eaff;color:#7755e9}
-:where(.navbtn,.featureCard,.btn):focus-visible{outline:3px solid #fdbf37;outline-offset:3px}
+:where(.navbtn,.btn):focus-visible{outline:3px solid #fdbf37;outline-offset:3px}
 @media(max-width:1200px){
   #home .hero{min-height:540px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   #home .hero h1{font-size:clamp(41px,4.7vw,60px);letter-spacing:-2.7px}
@@ -603,7 +600,6 @@ nav .shell{width:min(1480px,calc(100% - 56px))}
   #home .featureIcon{width:50px;height:50px;flex-basis:50px;border-radius:16px}
   #home .featureCopy b{font-size:12px}
   #home .featureCopy small{font-size:10px}
-  #home .featureArrow{width:23px;height:23px;flex-basis:23px}
 }
 @media(max-width:1000px){
   #home .hero{grid-template-columns:1fr;max-width:790px;gap:0;padding:48px 0 20px;min-height:auto}
@@ -638,7 +634,6 @@ nav .shell{width:min(1480px,calc(100% - 56px))}
   #home .featureCopy{flex:1 1 calc(100% - 51px);gap:5px}
   #home .featureCopy b{font-size:12px}
   #home .featureCopy small{font-size:10px;line-height:1.4}
-  #home .featureArrow{display:none}
   nav .shell{width:calc(100% - 22px)}
   .navrow{gap:9px;padding:9px 0}
   .brand b{font-size:13px}
@@ -659,6 +654,276 @@ nav .shell{width:min(1480px,calc(100% - 56px))}
 @media(prefers-reduced-motion:reduce){
   #home .heroIllustration,#home .floatingShape{animation:none!important}
   #home .featureCard,#home .heroBtns .btn{transition:none!important}
+}
+
+
+/* ===========================================================
+   REVISI 020 — laptop fit-to-screen & tampilan semua tab.
+   Komponen Beranda menyesuaikan TINGGI dan LEBAR viewport.
+   Koleksi/Kategori/Tentang tetap dapat scroll sewajarnya.
+   =========================================================== */
+:root{--labAccent:#006cf4;--labDeep:#08285d;--labBorder:rgba(183,215,243,.7)}
+/* Home berubah menjadi flex hanya saat aktif; tab lain tidak boleh menampilkan Home. */
+#home:not(.active){display:none!important}
+
+/* Navigasi, footer dan konten sekunder konsisten */
+.navbtn,.btn,.featureCard,.card,.cat,.adminBtn{touch-action:manipulation}
+.page:not(#home){background:radial-gradient(ellipse at 90% 8%,rgba(184,219,255,.30),transparent 36%),linear-gradient(180deg,#f3f9ff 0%,#f9fcff 58%,#f8fbff 100%);min-height:calc(100svh - 140px)}
+.page:not(#home) > .shell{width:min(1220px,calc(100% - 56px))}
+.pageHead{padding:40px 0 25px}
+.pageHead .eyebrow{background:#e2f2ff;border:1px solid rgba(194,221,247,.9);border-radius:100px;color:#086bc9;padding:8px 13px;font-size:12px;box-shadow:0 4px 14px rgba(28,120,226,.045)}
+.pageHead h2{font-size:clamp(28px,2.65vw,39px);color:var(--labDeep);letter-spacing:-1.15px;line-height:1.18;margin:13px 0 11px}
+.pageHead p{font-size:13px;line-height:1.75;max-width:740px;color:#567297}
+.searchPanel{background:rgba(255,255,255,.91);border:1px solid var(--labBorder);border-radius:22px;padding:13px;grid-template-columns:minmax(0,1fr) 192px 145px;box-shadow:0 12px 30px rgba(37,108,186,.075);gap:10px}
+.searchPanel input,.searchPanel select{height:45px;background:#f8fbff;border:1px solid #d9e9f8;border-radius:13px;color:#19345b;font-size:12px;min-width:0}
+.searchPanel input:focus,.searchPanel select:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:#328bf6;outline:2px solid rgba(50,139,246,.15)}
+.cards{gap:17px;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:42px}
+.card{border-color:var(--labBorder);border-radius:22px;box-shadow:0 12px 34px rgba(33,103,174,.07)}
+.card:hover{transform:translateY(-5px);box-shadow:0 17px 40px rgba(33,103,174,.13)}
+.thumb{height:155px}
+.thumbIcon{font-size:49px}
+.cardBody{padding:19px}
+.card h3{font-size:17px;color:#122d5e}
+.card p{font-size:12px;line-height:1.65;min-height:50px}
+.categoryGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cat{border-radius:21px;border-color:var(--labBorder);padding:23px;box-shadow:0 10px 25px rgba(33,103,174,.07)}
+.cat .ico{background:linear-gradient(135deg,#e2f1ff,#e5e9ff);width:52px;height:52px;border-radius:17px;font-size:26px}
+.cat b{color:#14336b;font-size:14px}
+.cat small{display:block;margin-top:6px;font-size:11px;line-height:1.5}
+.aboutGrid{grid-template-columns:minmax(230px,.7fr) minmax(0,1.3fr);gap:19px}
+.profile,.aboutText,.adminAccess,.adminPanel{border:1px solid var(--labBorder);box-shadow:0 11px 32px rgba(33,103,174,.07)}
+.aboutText,.profile{padding:28px}
+.miniFeatures{gap:11px}
+.mini{background:linear-gradient(150deg,#f3f9ff,#f9fcff);border-color:#e0ecf7;padding:15px}
+.adminAccess{margin-bottom:38px}
+
+/* Laptop dan desktop: seluruh BERANDA termasuk footer masuk satu layar. */
+@media (min-width:1001px) and (min-height:620px){
+  #home{
+    min-height:0;
+    height:calc(100svh - 138px);
+    padding:12px 0 15px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:7px;
+  }
+  #home .hero{
+    width:min(1400px,calc(100% - 64px));
+    flex:1 1 auto;
+    min-height:0;
+    height:0;
+    grid-template-columns:minmax(0,.99fr) minmax(0,1.01fr);
+    gap:10px;
+    padding:0;
+    align-items:center;
+  }
+  #home .heroCopy{align-self:center}
+  #home .hero h1{
+    font-size:clamp(39px,4.2vw,65px);
+    line-height:1.065;
+    letter-spacing:-2.6px;
+    margin:14px 0 16px;
+  }
+  #home .eyebrow{font-size:clamp(10px,.88vw,12px);padding:6px 11px 6px 7px}
+  #home .eyebrowIco{width:26px;height:26px;font-size:18px}
+  #home .hero p{font-size:clamp(12px,1.06vw,15px);line-height:1.67;max-width:615px}
+  #home .heroBtns{margin-top:18px;gap:10px}
+  #home .heroBtns .btn{min-height:45px;border-radius:14px;padding:10px 17px;font-size:12px;gap:8px}
+  #home .orbitWrap{align-self:stretch;min-height:0;height:100%;display:flex;align-items:center;justify-content:center;overflow:visible}
+  #home .homeVisual{width:100%;height:100%;max-height:590px;display:flex;align-items:center;justify-content:center}
+  #home .heroIllustration{display:block;width:100%;height:100%;object-fit:contain;object-position:center;min-height:0}
+  #home .homeFeatures{width:min(1400px,calc(100% - 64px));flex:0 0 auto;gap:12px}
+  #home .featureCard{min-height:86px;border-radius:18px;padding:11px 12px;gap:10px}
+  #home .featureIcon{width:49px;height:49px;flex-basis:49px;border-radius:15px}
+  #home .featureIcon svg{width:27px;height:27px}
+  #home .featureCopy{gap:4px}
+  #home .featureCopy b{font-size:12px}
+  #home .featureCopy small{font-size:10px;line-height:1.35}
+}
+/* Laptop berlayar agak pendek: jauhkan kartu dari batas bawah, ringkaskan teks. */
+@media(min-width:1001px) and (min-height:620px) and (max-height:760px){
+  #home{padding:9px 0 10px;gap:4px}
+  #home .hero h1{font-size:clamp(37px,4vw,57px);margin:10px 0 12px}
+  #home .hero p{font-size:clamp(12px,1vw,14px);line-height:1.55}
+  #home .heroBtns{margin-top:14px}
+  #home .featureCard{min-height:79px;padding:9px 11px}
+  #home .featureIcon{width:45px;height:45px;flex-basis:45px}
+}
+/* Extra pendek: jangan paksa semua konten hingga terpotong. */
+@media(min-width:1001px) and (max-height:619px){
+  #home{height:auto;min-height:calc(100svh - 138px);padding-bottom:18px}
+  #home .hero{min-height:0;padding:25px 0 15px}
+}
+@media(max-width:1000px){
+  /* Tablet dan HP tetap mengalir vertikal, tanpa pemotongan konten. */
+  #home{height:auto;min-height:calc(100svh - 140px)}
+  #home .hero{height:auto}
+  .page:not(#home) > .shell{width:calc(100% - 34px)}
+  .pageHead{padding:32px 0 21px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .categoryGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .aboutGrid{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .page:not(#home) > .shell{width:calc(100% - 26px)}
+  .pageHead{padding:26px 0 18px}
+  .pageHead .eyebrow{font-size:10px}
+  .pageHead h2{font-size:27px;line-height:1.17}
+  .pageHead p{font-size:12px}
+  .searchPanel{grid-template-columns:1fr;padding:10px;gap:9px}
+  .searchPanel input{grid-column:auto}
+  .cards,.categoryGrid{grid-template-columns:1fr;gap:12px}
+  .thumb{height:135px}
+  .cardBody{padding:15px}
+  .card p{min-height:0}
+  .cat{padding:18px}
+  .profile,.aboutText{padding:20px}
+  .miniFeatures{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+/* ===========================================================
+   REVISI 021 — satu bahasa ilustrasi di seluruh tab.
+   SVG lokal interaktif/tekstual: tidak perlu mengunggah gambar terpisah.
+   Area admin/backend tetap menggunakan ID dan alur asli.
+   =========================================================== */
+:root{--designBlue:#096ff3;--designNavy:#082a62;--designCyan:#26bef0;--designYellow:#ffcc3f}
+.page:not(#home){background:radial-gradient(ellipse at 100% 6%,rgba(173,218,255,.35),transparent 30%),radial-gradient(ellipse at 0 100%,rgba(226,235,255,.27),transparent 38%),#f7fbff}
+.pageHeadIllustrated{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.55fr);gap:22px;align-items:center;position:relative;padding:23px 0 17px;min-height:177px}
+.pageHeadCopy{position:relative;z-index:2;min-width:0}
+.pageHeadCopy .eyebrow{font-size:11px!important;background:rgba(222,241,255,.94)!important;color:#096cc6!important;border-color:#cee3fb!important}
+.pageHeadCopy h2{font-size:clamp(29px,2.75vw,38px);line-height:1.13;margin:10px 0 10px;color:var(--designNavy)}
+.pageHeadCopy p{font-size:12.5px;line-height:1.7;max-width:680px}
+.pageHeadArt{height:160px;max-width:345px;width:100%;justify-self:end;position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.pageHeadArt .headArtOrb{position:absolute;width:245px;height:145px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(141,210,255,.35),rgba(201,229,255,.14) 53%,transparent 70%);z-index:-1;transform:rotate(-10deg)}
+.pageHeadArt .headerSvg{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(43,106,184,.09));animation:artHeadingHover 6s ease-in-out infinite}
+.pageHeadArt .headFormula{position:absolute;right:2px;bottom:7px;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.85);border:1px solid rgba(177,213,243,.7);font-size:11px;font-weight:800;color:#3973b2;box-shadow:0 7px 15px rgba(39,103,177,.07);animation:artBadgeHover 5s ease-in-out infinite}
+.pageHeadArt.artCategories .headFormula{right:12px;bottom:0;color:#8465d4}
+.pageHeadArt.artAbout .headFormula{right:1px;bottom:0;color:#bd8a04}
+@keyframes artHeadingHover{0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(0,-5px,0) rotate(1deg)}}
+@keyframes artBadgeHover{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* Desain visual koleksi: gunakan ilustrasi dari materi, bukan emoji generik */
+.cards{gap:17px}
+.labCard{border-color:#d7e8fb;overflow:hidden;background:rgba(255,255,255,.97);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.labCard:hover{border-color:#a7d4fc}
+.labCard .thumb{height:177px;overflow:hidden;isolation:isolate;background:linear-gradient(140deg,#e5f5ff,#d9eaff 50%,#eff3ff 100%);position:relative;display:block}
+.labCard-algebra .thumb{background:linear-gradient(135deg,#f0edff,#e5eeff 55%,#e1f7ff)}
+.labCard-geometry .thumb{background:linear-gradient(135deg,#e2faff,#e7f0ff 60%,#f6ebff)}
+.labCard-stats .thumb{background:linear-gradient(135deg,#e5f7ff,#f2edff 75%)}
+.labCard-number .thumb{background:linear-gradient(135deg,#fff6d9,#eaf9ff 85%)}
+.labCard-motion .thumb{background:linear-gradient(135deg,#edeaff,#e2f7ff 85%)}
+.labCard .thumb:after{display:none}
+.thumb .thumbMath{right:12px;top:12px;padding:5px 10px;border-radius:10px;border:1px solid rgba(150,197,247,.52);background:rgba(255,255,255,.78);color:#4773a6;font-size:10px;max-width:calc(100% - 24px);text-overflow:ellipsis;overflow:hidden;white-space:nowrap;z-index:4;box-shadow:0 3px 11px rgba(40,105,180,.05)}
+.artScene{position:relative;isolation:isolate;width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.artScene:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(72,147,236,.20) 1px,transparent 1px);background-size:17px 17px;mask-image:radial-gradient(ellipse at center,#000 5%,transparent 69%)}
+.artScene .artRing{position:absolute;border:1px dashed rgba(80,150,235,.24);border-radius:50%;width:156px;height:156px;top:50%;left:50%;transform:translate(-50%,-50%);z-index:0}
+.artScene .artSvg{width:min(92%,285px);height:100%;max-height:172px;position:relative;z-index:2;filter:drop-shadow(0 10px 12px rgba(33,114,204,.13));animation:artMainFloat 6s ease-in-out infinite}
+.artScene .artSpark{position:absolute;color:#218af5;opacity:.52;z-index:2;font-size:22px;animation:artBadgeHover 4s ease-in-out infinite}
+.artScene .sparkA{left:12%;top:18%}.artScene .sparkB{right:12%;bottom:16%;color:#f2b907;animation-delay:-2s}
+@keyframes artMainFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+.labCard .cardBody{padding:18px 18px 16px}
+.labCard h3{color:#13336f;font-size:16px;letter-spacing:-.3px}
+.labCard p{color:#627b9e;font-size:11.5px;min-height:48px}
+.labCard .tag{background:#edf6ff;color:#2977ba;border:1px solid #d9edff}
+.labCard .open{font-size:12px;font-weight:800;color:#006cf4;display:inline-flex;align-items:center;gap:8px}
+.labCard .arrow{font-size:19px;font-weight:800}
+.labCard .cardFoot{padding-top:10px;border-top:1px solid #edf4fa}
+/* Kategori sebagai ilustrasi bertingkat, selaras dengan koleksi dan header. */
+.categoryGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.categoryTile{cursor:pointer;display:flex;flex-direction:column;appearance:none;font:inherit;text-align:left;padding:0;overflow:hidden;border:1px solid #d3e7fb;border-radius:22px;background:rgba(255,255,255,.97);box-shadow:0 10px 25px rgba(33,103,174,.075);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;color:var(--designNavy);min-width:0}
+.categoryTile:hover{transform:translateY(-5px);border-color:#96c9ff;box-shadow:0 18px 33px rgba(35,110,192,.15)}
+.categoryTile:focus-visible{outline:3px solid #ffc942;outline-offset:3px}
+.categoryVisual{height:145px;position:relative;overflow:hidden;background:linear-gradient(145deg,#e6f5ff,#e3edff)}
+.cat-algebra .categoryVisual,.cat-motion .categoryVisual{background:linear-gradient(135deg,#eeeaff,#e3f2ff)}
+.cat-geometry .categoryVisual,.cat-stats .categoryVisual{background:linear-gradient(135deg,#e5faff,#e4efff)}
+.cat-number .categoryVisual{background:linear-gradient(135deg,#fff6d8,#e3f4ff)}
+.categoryVisual .artSvg{height:145px;width:min(100%,260px)}
+.categoryVisual .artRing{height:135px;width:135px}
+.categoryVisual .catMath{position:absolute;right:11px;top:10px;z-index:4;background:rgba(255,255,255,.77);border:1px solid rgba(255,255,255,.9);border-radius:10px;padding:5px 9px;font-size:9px;font-weight:800;color:#5a86b7}
+.categoryVisual .artScene .sparkA{left:7%;top:12%}
+.categoryTile .catInfo{padding:13px 15px 17px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1}
+.categoryTile .catMain{display:flex;align-items:center;gap:9px;min-width:0}
+.categoryTile .catIcon{width:35px;height:35px;flex:0 0 35px;border-radius:11px;background:#e9f3ff;color:#1374ee;display:grid;place-items:center;font-size:19px}
+.categoryTile .catName{display:flex;flex-direction:column;gap:4px;min-width:0}
+.categoryTile .catName b{font-size:13px;color:#17376e;line-height:1.2}
+.categoryTile .catName small{font-size:10px;color:#6783a9;line-height:1.3;margin:0}
+.categoryTile .catArrow{width:27px;height:27px;flex:0 0 27px;border-radius:50%;background:#e8f3ff;display:grid;place-items:center;color:#1176f1;font-weight:800}
+/* Tentang: foto aslinya tetap dipakai, elemen matematika sekunder jadi hiasan. */
+.profile,.aboutText{border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(248,251,255,.96));overflow:hidden}
+.profile{position:relative;isolation:isolate;background:radial-gradient(circle at 52% 4%,#e6f5ff,transparent 62%),#fff}
+.profileDeco{position:absolute;inset:0;z-index:-1;pointer-events:none;color:#4caafa}
+.profileDeco span{position:absolute;font-weight:800;animation:artBadgeHover 5s ease-in-out infinite}
+.profileDeco span:nth-child(1){top:21px;left:28px;font-size:32px;opacity:.26}
+.profileDeco span:nth-child(2){top:42px;right:20px;font-size:25px;color:#f3b71c;opacity:.43;animation-delay:-2s}
+.profileDeco span:nth-child(3){right:23px;top:175px;font-size:19px;opacity:.22;animation-delay:-3s}
+.profile .avatar{border:5px solid white;box-shadow:0 12px 28px rgba(41,111,187,.17),0 0 0 1px #c8e1fa}
+.profile .avatar{position:relative}
+.profile .avatarFallback{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;background:radial-gradient(circle at 80% 20%,rgba(255,204,63,.28),transparent 38%),linear-gradient(145deg,#dcedff,#e9eaff);color:#2168b8}
+.profile .avatarFallback span{width:88px;height:88px;border:2px solid rgba(255,255,255,.75);border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.42);font-weight:800;letter-spacing:-4px;font-size:40px;box-shadow:0 9px 20px rgba(32,105,191,.12)}
+.profile .avatarFallback small{font-size:9px;letter-spacing:2px;font-weight:800;color:#688dbe}
+.profile .avatar img{position:absolute;inset:0;z-index:1;background:transparent}
+.profile .avatar img[hidden]{display:none!important}
+.profile h3{color:#123269}
+.profile .badge{background:#eaf4ff;color:#116cd6;border:1px solid #d4e9fa}
+.aboutHighlight{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-bottom:15px;background:linear-gradient(110deg,#e4f4ff,#f4f0ff 70%,#fff6d7);border:1px solid #d8eafa;padding:11px 13px;border-radius:16px}
+.aboutHighBadge{font-size:11px;font-weight:800;color:#1478e7}
+.aboutHighMath{font-size:12px;font-weight:800;color:#7a64ca;margin-left:auto}
+.aboutHighMath.gold{margin-left:0;background:#ffdc61;border-radius:50%;width:25px;height:25px;display:grid;place-items:center;color:#6a5100}
+.aboutText h3{color:#123269}
+.aboutText .mini{border:1px solid #dcecfb;background:linear-gradient(150deg,#eef8ff,#f8fcff 88%);transition:transform .2s ease}
+.aboutText .mini:nth-child(2){background:linear-gradient(150deg,#fff8e0,#fffdfa)}
+.aboutText .mini:nth-child(3){background:linear-gradient(150deg,#f0eaff,#fdfaff)}
+.aboutText .mini:hover{transform:translateY(-3px)}
+.adminAccess,.adminPanel{border-color:#d7e8f9}
+.adminAccess{background:linear-gradient(110deg,#fff,#f1f8ff);border-left:4px solid #187bf0}
+.adminPanelHead{border-bottom:1px solid #e3f0fa;padding-bottom:15px}
+.modal .box{border:1px solid #d2e5fa}
+.modal .box h3{color:#13336d}
+/* Breakpoints: gambar mengecil dulu, baru layout menjadi 1 kolom. */
+@media(max-width:1000px){
+ .pageHeadIllustrated{grid-template-columns:minmax(0,1.35fr) minmax(190px,.65fr);gap:9px;padding:25px 0 18px;min-height:0}
+ .pageHeadArt{height:145px}
+ .categoryGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .pageHeadIllustrated{grid-template-columns:minmax(0,1fr);gap:8px;padding:24px 0 12px}
+ .pageHeadCopy h2{font-size:clamp(25px,6.6vw,30px)}
+ .pageHeadCopy p{font-size:12px}
+ .pageHeadArt{height:108px;justify-self:center;max-width:300px;opacity:.94}
+ .pageHeadArt .headerSvg{width:78%}
+ .pageHeadArt .headArtOrb{width:205px;height:100px}
+ .pageHeadArt .headFormula{right:8%;bottom:-3px;font-size:9px}
+ .pageHeadArt.artAbout .headFormula{right:0}
+ .labCard .thumb{height:150px}
+ .labCard .cardBody{padding:15px}
+ .labCard .cardBody p{min-height:0}
+ .categoryGrid{grid-template-columns:1fr;gap:12px}
+ .categoryTile{display:grid;grid-template-columns:minmax(110px,.43fr) minmax(0,.57fr);min-height:112px}
+ .categoryVisual{height:100%;min-height:112px}
+ .categoryVisual .artScene .artSvg{max-height:120px}
+ .categoryVisual .catMath{font-size:8px;right:5px;top:6px;padding:4px 5px}
+ .categoryTile .catInfo{padding:10px;gap:6px}
+ .categoryTile .catMain{gap:7px}
+ .categoryTile .catIcon{width:30px;height:30px;flex-basis:30px;font-size:16px}
+ .categoryTile .catArrow{width:23px;height:23px;flex-basis:23px}
+ .categoryTile .catName b{font-size:12px}
+ .categoryTile .catName small{font-size:9px}
+ .aboutHighlight{padding:9px;gap:7px}
+ .aboutHighBadge{font-size:10px}
+ .aboutHighMath{font-size:10px}
+}
+@media(max-width:390px){
+ .pageHeadArt{height:90px}
+ .categoryTile{grid-template-columns:minmax(100px,.42fr) minmax(0,.58fr)}
+ .categoryTile .catInfo{padding:9px 7px}
+ .categoryTile .catIcon{width:25px;height:25px;flex-basis:25px;font-size:14px}
+ .categoryTile .catArrow{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .headerSvg,.pageHeadArt .headFormula,.artSvg,.artSpark,.profileDeco span{animation:none!important}
+ .categoryTile,.labCard,.aboutText .mini{transition:none!important}
 }
 
 </style>
@@ -698,37 +963,61 @@ nav .shell{width:min(1480px,calc(100% - 56px))}
     </div>
   </div>
   <div class="shell homeFeatures" aria-label="Keunggulan laboratorium">
-    <button type="button" class="featureCard featureBlue" onclick="openLabCategory('Bangun Ruang')">
-      <span class="featureIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5ZM3 7v10l9 5 9-5V7M12 12v10"/></svg></span><span class="featureCopy"><b>Eksplorasi 3D</b><small>Bangun ruang dan bangun datar secara interaktif</small></span><span class="featureArrow" aria-hidden="true">→</span>
-    </button>
-    <button type="button" class="featureCard featureGold" onclick="goPage('labs')">
-      <span class="featureIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="14" width="4" height="7" rx="1"/><rect x="10" y="10" width="4" height="11" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg></span><span class="featureCopy"><b>Simulasi Dinamis</b><small>Amati perubahan secara langsung</small></span><span class="featureArrow" aria-hidden="true">→</span>
-    </button>
-    <button type="button" class="featureCard featureGreen" onclick="goPage('labs')">
-      <span class="featureIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M8.5 15.5a7 7 0 1 1 7 0L14 18h-4z"/></svg></span><span class="featureCopy"><b>Konteks Nyata</b><small>Matematika dalam kehidupan sehari-hari</small></span><span class="featureArrow" aria-hidden="true">→</span>
-    </button>
-    <button type="button" class="featureCard featurePurple" onclick="goPage('about')">
-      <span class="featureIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3"/><path d="M16 5a3 3 0 0 1 0 6m1 4c3 0 5 2 5 5"/></svg></span><span class="featureCopy"><b>Ramah Pengguna</b><small>Mudah digunakan di sekolah dan rumah</small></span><span class="featureArrow" aria-hidden="true">→</span>
-    </button>
+    <div class="featureCard featureBlue">
+      <span class="featureIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5ZM3 7v10l9 5 9-5V7M12 12v10"/></svg></span><span class="featureCopy"><b>Eksplorasi 3D</b><small>Bangun ruang dan bangun datar secara interaktif</small></span>
+    </div>
+    <div class="featureCard featureGold">
+      <span class="featureIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="14" width="4" height="7" rx="1"/><rect x="10" y="10" width="4" height="11" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg></span><span class="featureCopy"><b>Simulasi Dinamis</b><small>Amati perubahan secara langsung</small></span>
+    </div>
+    <div class="featureCard featureGreen">
+      <span class="featureIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M8.5 15.5a7 7 0 1 1 7 0L14 18h-4z"/></svg></span><span class="featureCopy"><b>Konteks Nyata</b><small>Matematika dalam kehidupan sehari-hari</small></span>
+    </div>
+    <div class="featureCard featurePurple">
+      <span class="featureIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3"/><path d="M16 5a3 3 0 0 1 0 6m1 4c3 0 5 2 5 5"/></svg></span><span class="featureCopy"><b>Ramah Pengguna</b><small>Mudah digunakan di sekolah dan rumah</small></span>
+    </div>
   </div>
 </section>
 
 <section class="page" id="labs"><div class="shell">
-  <div class="pageHead"><span class="eyebrow">Koleksi Interaktif</span><h2>Koleksi Laboratorium Virtual</h2><p>Cari materi, pilih kategori atau kelas, kemudian buka laboratorium virtual yang ingin dieksplorasi.</p></div>
+  <div class="pageHead pageHeadIllustrated"><div class="pageHeadCopy"><span class="eyebrow">Koleksi Interaktif</span><h2>Koleksi Laboratorium Virtual</h2><p>Cari materi, pilih kategori atau kelas, kemudian buka laboratorium virtual yang ingin dieksplorasi.</p></div><div class="pageHeadArt artLabs" aria-hidden="true"><div class="headArtOrb"></div>
+<svg viewBox="0 0 315 164" class="headerSvg" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="171" cy="136" rx="115" ry="12" fill="#167ee7" opacity=".08"/>
+<rect x="80" y="14" width="173" height="123" rx="20" fill="#dcefff" stroke="#82bdf8" stroke-width="2" transform="rotate(-5 166 75)"/>
+<rect x="93" y="25" width="151" height="101" rx="15" fill="#ecf9ff" stroke="#72aff1" stroke-width="1.5" transform="rotate(-5 166 75)"/>
+<path d="M118 112V45M118 112H224" stroke="#8baed2" stroke-width="2" stroke-linecap="round"/><path d="M121 92 141 74 158 80 179 46 198 58 224 37" fill="none" stroke="#116eff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M123 92 141 74 158 80 179 46 198 58 223 37" fill="none" stroke="#53d9ff" stroke-width="2" stroke-linecap="round"/>
+<g transform="translate(15 35)"><path d="m46 25 31-15 31 15-31 17Z" fill="#7ad9ff" stroke="#0b77f6" stroke-width="2.3"/><path d="m46 25 31 17v36L46 61Z" fill="#207ce9" fill-opacity=".88" stroke="#0b77f6" stroke-width="2"/><path d="m77 42 31-17v36L77 78Z" fill="#82c9ff" fill-opacity=".94" stroke="#0b77f6" stroke-width="2"/><path d="M77 42v36" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/></g>
+<circle cx="272" cy="30" r="17" fill="#ffd24a"/><text x="272" y="38" text-anchor="middle" font-size="23" font-family="Georgia,serif" font-weight="bold" fill="#153c79">π</text>
+<path d="M37 21v14m-7-7h14M282 103v15m-7-7h14" stroke="#49bcff" stroke-width="3" stroke-linecap="round"/>
+</svg><span class="headFormula headFormulaOne">y = mx + c</span></div></div>
   <div class="searchPanel"><input id="search" placeholder="🔎  Cari laboratorium atau materi..."><select id="category"><option value="">Semua Kategori</option></select><select id="grade"><option value="">Semua Kelas</option><option value="7">Kelas 7</option><option value="8">Kelas 8</option><option value="9">Kelas 9</option></select></div>
   <div class="cards" id="cards"><div class="empty" id="empty">Laboratorium tidak ditemukan.</div></div>
 </div></section>
 
 <section class="page" id="categoriesPage"><div class="shell">
-  <div class="pageHead"><span class="eyebrow">Jelajahi Berdasarkan Materi</span><h2>Kategori Laboratorium Virtual</h2><p>Pilih kategori untuk langsung melihat kumpulan Laboratorium Virtual pada materi tersebut.</p></div>
+  <div class="pageHead pageHeadIllustrated"><div class="pageHeadCopy"><span class="eyebrow">Jelajahi Berdasarkan Materi</span><h2>Kategori Laboratorium Virtual</h2><p>Pilih kategori untuk langsung melihat kumpulan Laboratorium Virtual pada materi tersebut.</p></div><div class="pageHeadArt artCategories" aria-hidden="true"><div class="headArtOrb"></div>
+<svg viewBox="0 0 315 164" class="headerSvg" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="166" cy="144" rx="107" ry="12" fill="#167ee7" opacity=".08"/>
+<g transform="translate(49 37) rotate(-8 43 48)"><rect width="87" height="92" rx="19" fill="#e1eaff" stroke="#a3b7ff" stroke-width="2"/><path d="m24 38 19-18 20 18v27L43 78 24 65Z" fill="#bad6ff" stroke="#306ef4" stroke-width="3"/><path d="m24 38 19 13 20-13M43 51v27" fill="none" stroke="#306ef4" stroke-width="2.5"/></g>
+<g transform="translate(138 13) rotate(6 44 55)"><rect width="93" height="119" rx="21" fill="#effbff" stroke="#84cfec" stroke-width="2"/><path d="M22 78V27m0 51h54" stroke="#659fd4" stroke-width="2"/><path d="M22 66Q42 11 73 47" fill="none" stroke="#10b8de" stroke-width="4" stroke-linecap="round"/><circle cx="65" cy="44" r="5" fill="#21c5f1"/></g>
+<g transform="translate(227 45) rotate(9 38 39)"><rect width="74" height="78" rx="18" fill="#fff4d2" stroke="#f7ca57" stroke-width="2"/><path d="M16 58 37 18l22 40Z" fill="#ffda7c" stroke="#e4a800" stroke-width="2.5"/><path d="M37 18v40" stroke="#fff3cf" stroke-width="2"/></g>
+<circle cx="33" cy="31" r="9" fill="#38b8ff" opacity=".4"/><path d="M260 19v15m-7-7h14" stroke="#8569ed" stroke-width="3" stroke-linecap="round"/>
+</svg><span class="headFormula headFormulaTwo">∑ xᵢ</span></div></div>
   <div class="categoryGrid" id="categories"></div>
 </div></section>
 
 <section class="page" id="about"><div class="shell">
-  <div class="pageHead"><span class="eyebrow">Tentang Portal</span><h2>Belajar melalui eksplorasi</h2><p>Laboratorium Virtual Matematika dikembangkan sebagai ruang pembelajaran interaktif yang membantu murid memahami konsep melalui pengalaman visual dan eksperimen.</p></div>
+  <div class="pageHead pageHeadIllustrated"><div class="pageHeadCopy"><span class="eyebrow">Tentang Portal</span><h2>Belajar melalui eksplorasi</h2><p>Laboratorium Virtual Matematika dikembangkan sebagai ruang pembelajaran interaktif yang membantu murid memahami konsep melalui pengalaman visual dan eksperimen.</p></div><div class="pageHeadArt artAbout" aria-hidden="true"><div class="headArtOrb"></div>
+<svg viewBox="0 0 315 164" class="headerSvg" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="158" cy="139" rx="112" ry="12" fill="#167ee7" opacity=".08"/>
+<path d="M154 52Q110 24 55 36V123Q111 109 154 143Z" fill="#f2f9ff" stroke="#318ff5" stroke-width="3"/><path d="M154 52Q198 24 253 36V123Q197 109 154 143Z" fill="#e6f2ff" stroke="#318ff5" stroke-width="3"/><path d="M154 53v87" stroke="#0c70df" stroke-width="3"/>
+<path d="M72 58Q107 48 140 67M72 78Q107 70 140 87M72 98Q107 90 140 107M171 67Q204 48 237 58M171 87Q204 70 237 78M171 107Q204 90 237 98" fill="none" stroke="#b0c9ed" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(205 12)"><circle cx="28" cy="27" r="26" fill="#ffd660"/><text x="28" y="38" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="30" fill="#2353a4">π</text></g>
+<path d="m50 24 8 8-8 8-8-8ZM273 102l7 8-7 8-7-8Z" fill="#4ad1fc"/><circle cx="101" cy="16" r="6" fill="#a890f5"/>
+</svg><span class="headFormula headFormulaThree">Belajar • Mencoba</span></div></div>
   <div class="aboutGrid">
-    <div class="profile"><div class="avatar"><img src="https://i.imgur.com/eokUfEO.jpg" alt="Foto Rima Fitriyani, M.Pd., Gr." loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><h3>Rima Fitriyani, M.Pd., Gr.</h3><p>Pengembang Laboratorium Virtual Matematika</p><span class="badge">✦ Media Pembelajaran Interaktif</span></div>
-    <div class="aboutText"><h3>Laboratorium Virtual Matematika</h3><p>Portal ini menjadi rumah bagi berbagai media eksplorasi matematika interaktif. Setiap laboratorium dirancang untuk membantu murid mencoba, mengamati pola, memvisualisasikan konsep, dan membangun pemahaman matematika secara lebih bermakna.</p><div class="miniFeatures"><div class="mini"><b>🔬 Eksploratif</b><small>Mendorong murid mencoba dan menemukan.</small></div><div class="mini"><b>📐 Visual</b><small>Konsep abstrak menjadi lebih mudah diamati.</small></div><div class="mini"><b>💡 Interaktif</b><small>Belajar melalui tindakan, bukan hanya membaca.</small></div></div></div>
+    <div class="profile"><div class="profileDeco" aria-hidden="true"><span>π</span><span>✦</span><span>x²</span></div><div class="avatar"><div class="avatarFallback" aria-hidden="true"><span>RF</span><small>MATEMATIKA</small></div><img src="https://i.imgur.com/eokUfEO.jpg" onerror="this.hidden=true" alt="Foto Rima Fitriyani, M.Pd., Gr." loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><h3>Rima Fitriyani, M.Pd., Gr.</h3><p>Pengembang Laboratorium Virtual Matematika</p><span class="badge">✦ Media Pembelajaran Interaktif</span></div>
+    <div class="aboutText"><div class="aboutHighlight" aria-hidden="true"><span class="aboutHighBadge">✦ Belajar aktif</span><span class="aboutHighMath">a² + b² = c²</span><span class="aboutHighMath gold">π</span></div><h3>Laboratorium Virtual Matematika</h3><p>Portal ini menjadi rumah bagi berbagai media eksplorasi matematika interaktif. Setiap laboratorium dirancang untuk membantu murid mencoba, mengamati pola, memvisualisasikan konsep, dan membangun pemahaman matematika secara lebih bermakna.</p><div class="miniFeatures"><div class="mini"><b>🔬 Eksploratif</b><small>Mendorong murid mencoba dan menemukan.</small></div><div class="mini"><b>📐 Visual</b><small>Konsep abstrak menjadi lebih mudah diamati.</small></div><div class="mini"><b>💡 Interaktif</b><small>Belajar melalui tindakan, bukan hanya membaca.</small></div></div></div>
   </div>
   <div class="adminAccess" id="adminAccess"><div><h4>🔐 Pengelola Laboratorium Virtual</h4><p>Area khusus pemilik untuk mengelola koleksi Laboratorium Virtual.</p></div><button class="btn btnSoft" id="loginBtn">Masuk Admin</button></div>
   <div class="adminPanel" id="adminPanel"><div class="adminPanelHead"><div><h3>Panel Pengelolaan Laboratorium</h3><small style="color:var(--muted)">Tambah, edit, nonaktifkan, atur urutan, atau hapus Laboratorium Virtual.</small></div><div class="adminActions"><button class="adminBtn adminPrimary" id="addBtn">＋ Tambah Laboratorium</button><button class="adminBtn adminSoft" id="logoutBtn">Keluar Admin</button></div></div><div class="adminTableWrap"><table class="adminTable"><thead><tr><th>JUDUL</th><th>KATEGORI</th><th>KELAS</th><th>STATUS</th><th>URUTAN</th><th>AKSI</th></tr></thead><tbody id="adminRows"></tbody></table></div></div>
@@ -765,17 +1054,6 @@ function goPage(id){
 }
 document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>goPage(b.dataset.page));
 
-/* Kartu eksplorasi 3D: pilih kategori yang memang ada; jika tidak, buka seluruh koleksi. */
-function openLabCategory(name){
-  const select=document.getElementById("category");
-  const option=Array.from(select.options).find(o=>o.value===name);
-  select.value=option?name:"";
-  document.getElementById("search").value="";
-  document.getElementById("grade").value="";
-  goPage("labs");
-  renderCards();
-}
-
 async function api(action,payload={}){
  if(!API_URL)throw new Error("Backend GAS belum dihubungkan.");
  const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,token:adminToken,...payload})});
@@ -808,28 +1086,98 @@ function renderAll(){
   const counter=document.getElementById("labCount");
   if(counter) counter.textContent=labs.filter(isActiveLab).length;
 }
+/* Ilustrasi vektor inline: tidak memerlukan gambar eksternal / upload terpisah. */
+const visualArt={
+  space:`<svg class="artSvg" viewBox="0 0 240 145" fill="none" aria-hidden="true">
+    <path d="M72 57 121 28 170 57l-49 29Z" fill="#a7ddff" fill-opacity=".92" stroke="#237df8" stroke-width="2.7"/>
+    <path d="m72 57 49 29v51l-49-29Z" fill="#4baaff" fill-opacity=".65" stroke="#237df8" stroke-width="2.7"/>
+    <path d="m121 86 49-29v51l-49 29Z" fill="#a4c9ff" fill-opacity=".8" stroke="#237df8" stroke-width="2.7"/>
+    <path d="M121 28v58m-49-29 98 51M170 57l-98 51m49 29V86" stroke="#fff" stroke-opacity=".68" stroke-width="1.6"/>
+    <path d="m91 46 49 29v50m-19-65 29-17" stroke="#297bf2" stroke-opacity=".6" stroke-dasharray="4 4" stroke-width="1.7"/>
+    <circle cx="176" cy="32" r="7" fill="#ffd34f"/><path d="m46 85 6-9 6 9-6 9Z" fill="#8ddfff"/>
+  </svg>`,
+  algebra:`<svg class="artSvg" viewBox="0 0 240 145" fill="none" aria-hidden="true">
+    <rect x="55" y="18" width="138" height="114" rx="17" fill="#edf5ff" stroke="#a1c8fa" stroke-width="2"/>
+    <g stroke="#c3d8f0" stroke-width="1"><path d="M78 35v80M98 35v80M118 35v80M138 35v80M158 35v80M178 35v80M74 49h101M74 67h101M74 85h101M74 103h101"/></g>
+    <path d="M76 111V34m-6 71h107" stroke="#6f9ad2" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="m80 95 30-25 24 7 41-40" stroke="#167bfa" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="110" cy="70" r="5" fill="#30ccfc" stroke="white" stroke-width="2"/><circle cx="175" cy="37" r="5" fill="#ffd044" stroke="white" stroke-width="2"/>
+  </svg>`,
+  geometry:`<svg class="artSvg" viewBox="0 0 240 145" fill="none" aria-hidden="true">
+    <circle cx="122" cy="76" r="56" stroke="#79bdfa" stroke-dasharray="4 6" stroke-width="2"/>
+    <path d="M57 115 119 23 182 115Z" fill="#91d8ff" fill-opacity=".68" stroke="#1478f5" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M119 23v92H57m50 0v-12h12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M171 107a28 28 0 0 0-20-24" stroke="#ffc638" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="119" cy="23" r="6" fill="#ffd24d"/><circle cx="57" cy="115" r="5" fill="#267af8"/><circle cx="182" cy="115" r="5" fill="#267af8"/>
+  </svg>`,
+  stats:`<svg class="artSvg" viewBox="0 0 240 145" fill="none" aria-hidden="true">
+    <rect x="47" y="18" width="153" height="110" rx="18" fill="#f0f8ff" stroke="#a5cafa" stroke-width="2"/>
+    <path d="M69 108V38M69 108h113" stroke="#6c96ce" stroke-width="2" stroke-linecap="round"/>
+    <rect x="83" y="75" width="20" height="33" rx="5" fill="#36bdfa"/><rect x="112" y="59" width="20" height="49" rx="5" fill="#167afb"/><rect x="141" y="40" width="20" height="68" rx="5" fill="#ffcb42"/>
+    <path d="m88 59 32-26 29 5 24-17" stroke="#8f6af0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="173" cy="21" r="6" fill="#9375f7"/>
+  </svg>`,
+  number:`<svg class="artSvg" viewBox="0 0 240 145" fill="none" aria-hidden="true">
+    <circle cx="120" cy="74" r="61" fill="#eff8ff" stroke="#9ec8fc" stroke-width="2"/>
+    <circle cx="120" cy="74" r="45" fill="#d7eeff" stroke="#2d89fa" stroke-width="3"/>
+    <path d="M120 29a45 45 0 0 1 45 45h-45Z" fill="#ffd256" stroke="#ffa800" stroke-width="2"/>
+    <path d="M120 74V29a45 45 0 0 0-45 45Z" fill="#53c9fc" fill-opacity=".8" stroke="#2d89fa" stroke-width="2"/>
+    <path d="M75 74h90M120 74v45" stroke="#2d89fa" stroke-width="2.3"/>
+    <rect x="156" y="10" width="67" height="31" rx="13" fill="#fff7dd" stroke="#ffdd72"/><text x="189" y="31" font-size="17" font-weight="800" text-anchor="middle" fill="#bc8000">a : b</text>
+  </svg>`,
+  motion:`<svg class="artSvg" viewBox="0 0 240 145" fill="none" aria-hidden="true">
+    <circle cx="120" cy="72" r="53" stroke="#8ec6ff" stroke-width="2" stroke-dasharray="5 5"/>
+    <path d="M79 92 105 45l31 48Z" fill="#9fe4fa" fill-opacity=".8" stroke="#127df7" stroke-width="3"/>
+    <path d="m126 105 33-59 33 59Z" fill="#ffdc71" fill-opacity=".84" stroke="#e8ac08" stroke-width="3"/>
+    <path d="M101 34c23-19 51-13 66 6m-1-15 1 15-15-2M152 120c-23 15-46 9-63-8m1 15-1-15 15 2" stroke="#6d69ed" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`,
+  general:`<svg class="artSvg" viewBox="0 0 240 145" fill="none" aria-hidden="true">
+    <rect x="61" y="23" width="119" height="100" rx="20" fill="#eaf6ff" stroke="#93c4fa" stroke-width="2"/>
+    <path d="M88 90h65M93 109l17-64 25 50 15-35" stroke="#297ef7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="177" cy="36" r="17" fill="#ffd45c"/><text x="177" y="43" font-family="Georgia,serif" font-size="25" text-anchor="middle" fill="#2450a0">π</text>
+  </svg>`
+};
+const catFormulas={space:'V = Lₐ × t',algebra:'y = mx + c',geometry:'a² + b² = c²',stats:'x̄ = ∑x/n',number:'a : b',motion:'(x,y) → (x′,y′)',general:'π • ∑ • √'};
+function visualKind(l){
+ const t=`${l.category||''} ${l.title||''}`.toLowerCase();
+ if(/transformasi|rotasi|refleksi|translasi|dilatasi/.test(t))return 'motion';
+ if(/bangun ruang|prisma|limas|kubus|balok|tabung|kerucut|bola|volume/.test(t))return 'space';
+ if(/geometri|pythagoras|segitiga|lingkaran|sudut|bangun datar/.test(t))return 'geometry';
+ if(/statistik|data|peluang|diagram|mean|median|modus/.test(t))return 'stats';
+ if(/aljabar|linear|fungsi|persamaan|grafik|koordinat/.test(t))return 'algebra';
+ if(/bilangan|rasio|pecahan|perbandingan|proporsi|aritmetika/.test(t))return 'number';
+ return 'general';
+}
+function artScene(kind){
+ return `<div class="artScene scene-${kind}" aria-hidden="true"><span class="artRing"></span>${visualArt[kind]||visualArt.general}<span class="artSpark sparkA">✦</span><span class="artSpark sparkB">✧</span></div>`;
+}
 function renderCategories(){
- const holder=$("categories"),sel=$("category"),current=sel.value;holder.innerHTML="";sel.innerHTML='<option value="">Semua Kategori</option>';
+ const holder=$('categories'),sel=$('category'),current=sel.value;holder.innerHTML='';sel.innerHTML='<option value="">Semua Kategori</option>';
  [...new Set(labs.filter(l=>isActiveLab(l)).map(l=>l.category).filter(Boolean))].sort().forEach(c=>{
   const count=labs.filter(l=>l.category===c&&isActiveLab(l)).length;
-  sel.insertAdjacentHTML("beforeend",`<option>${esc(c)}</option>`);
-  const el=document.createElement("div");el.className="cat";el.innerHTML=`<div class="ico">${categoryIcons[c]||"✦"}</div><b>${esc(c)}</b><small>${count} laboratorium virtual</small>`;
-  el.onclick=()=>{goPage("labs");sel.value=c;renderCards()};holder.appendChild(el);
+  const kind=visualKind({category:c,title:''});
+  sel.add(new Option(c,c));
+  const el=document.createElement('button');el.type='button';el.className=`cat categoryTile cat-${kind}`;
+  el.innerHTML=`<div class="categoryVisual">${artScene(kind)}<span class="catMath">${esc(catFormulas[kind])}</span></div><div class="catInfo"><span class="catMain"><span class="catIcon">${esc(categoryIcons[c]||'✦')}</span><span class="catName"><b>${esc(c)}</b><small>${count} laboratorium virtual</small></span></span><span class="catArrow" aria-hidden="true">→</span></div>`;
+  el.onclick=()=>{goPage('labs');sel.value=c;renderCards()};holder.appendChild(el);
  });
  if([...sel.options].some(o=>o.value===current))sel.value=current;
 }
 function renderCards(){
- const cards=$("cards");cards.querySelectorAll(".card").forEach(x=>x.remove());
- const admin=document.body.classList.contains("adminMode"),q=$("search").value.toLowerCase().trim(),cat=$("category").value,gr=$("grade").value;
+ const cards=$('cards');cards.querySelectorAll('.card').forEach(x=>x.remove());
+ const admin=document.body.classList.contains('adminMode'),q=$('search').value.toLowerCase().trim(),cat=$('category').value,gr=$('grade').value;
  const data=labs.filter(l=>(admin||isActiveLab(l))&&(!q||`${l.title} ${l.category} ${l.desc}`.toLowerCase().includes(q))&&(!cat||l.category===cat)&&(!gr||String(l.grade)===gr)).sort(sortLabs);
- $("empty").style.display=data.length?"none":"block";$("empty").textContent=labs.filter(l=>isActiveLab(l)).length?"Laboratorium tidak ditemukan untuk filter yang dipilih.":"Belum ada Laboratorium Virtual yang tersedia.";
+ $('empty').style.display=data.length?'none':'block';$('empty').textContent=labs.filter(l=>isActiveLab(l)).length?'Laboratorium tidak ditemukan untuk filter yang dipilih.':'Belum ada Laboratorium Virtual yang tersedia.';
  data.forEach((l,i)=>{
-  const el=document.createElement("article");el.className="card";const inactive=!isActiveLab(l)?'<span class="statusPill">Nonaktif</span>':"";
-  el.innerHTML=`<div class="thumb c${i%6+1}"><span class="thumbMath">${esc(l.formula||"∑")}</span><span class="thumbIcon">${esc(l.icon||"✦")}</span></div><div class="cardBody"><div class="tags"><span class="tag">${esc(l.category)}</span><span class="tag">Kelas ${esc(l.grade)}</span>${inactive}</div><h3>${esc(l.title)}</h3><p>${esc(l.desc)}</p><div class="cardFoot"><a class="open" href="${safeUrl(l.url)}" ${l.url&&l.url!=="#"?'target="_blank" rel="noopener"':""}>Buka Laboratorium</a><span class="arrow">→</span></div><div class="cardAdmin"><button class="adminBtn adminSoft edit">Edit</button><button class="adminBtn adminDanger del">Hapus</button></div></div>`;
-  el.querySelector(".open").onclick=e=>{if(!l.url||l.url==="#"){e.preventDefault();alert("Tautan laboratorium belum dipasang.")}};
-  el.querySelector(".edit").onclick=()=>openLabForm(l);el.querySelector(".del").onclick=()=>deleteLab(l.id,l.title);cards.insertBefore(el,$("empty"));
+  const kind=visualKind(l);
+  const el=document.createElement('article');el.className=`card labCard labCard-${kind}`;
+  const inactive=!isActiveLab(l)?'<span class="statusPill">Nonaktif</span>':'';
+  el.innerHTML=`<div class="thumb c${i%6+1}">${artScene(kind)}<span class="thumbMath">${esc(l.formula||catFormulas[kind])}</span></div><div class="cardBody"><div class="tags"><span class="tag">${esc(l.category)}</span><span class="tag">Kelas ${esc(l.grade)}</span>${inactive}</div><h3>${esc(l.title)}</h3><p>${esc(l.desc)}</p><div class="cardFoot"><a class="open" href="${safeUrl(l.url)}" ${l.url&&l.url!=='#'?'target="_blank" rel="noopener"':''}>Buka Laboratorium <span aria-hidden="true">↗</span></a><span class="arrow" aria-hidden="true">→</span></div><div class="cardAdmin"><button class="adminBtn adminSoft edit" type="button">Edit</button><button class="adminBtn adminDanger del" type="button">Hapus</button></div></div>`;
+  el.querySelector('.open').onclick=e=>{if(!l.url||l.url==='#'){e.preventDefault();alert('Tautan laboratorium belum dipasang.')}};
+  el.querySelector('.edit').onclick=()=>openLabForm(l);el.querySelector('.del').onclick=()=>deleteLab(l.id,l.title);cards.insertBefore(el,$('empty'));
  });
 }
+
 function renderAdminTable(){
  const body=$("adminRows");body.innerHTML="";if(!document.body.classList.contains("adminMode"))return;
  labs.slice().sort(sortLabs).forEach(l=>{const tr=document.createElement("tr");tr.innerHTML=`<td data-label="Judul"><b>${esc(l.title)}</b></td><td data-label="Kategori">${esc(l.category)}</td><td data-label="Kelas">${esc(l.grade)}</td><td data-label="Status">${esc(l.status)}</td><td data-label="Urutan">${Number(l.order||0)}</td><td data-label="Aksi"><div class="adminActions"><button class="adminBtn adminSoft edit">Edit</button><button class="adminBtn adminDanger del">Hapus</button></div></td>`;tr.querySelector(".edit").onclick=()=>openLabForm(l);tr.querySelector(".del").onclick=()=>deleteLab(l.id,l.title);body.appendChild(tr)})
